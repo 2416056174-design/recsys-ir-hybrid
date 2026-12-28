@@ -9,7 +9,7 @@ from src.retrieval.bm25 import tokenize_zh
 
 
 class DenseRetriever:
-    """稠密向量召回：默认 hashing 零权重离线跑通，可切换 sentence_transformer（如 BGE 中文模型）。"""
+    """稠密向量召回：默认 hashing 离线跑通，可切换 sentence_transformer（如 BGE）。"""
 
     def __init__(
         self,
