@@ -1,0 +1,44 @@
+services:
+  demo:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: recsys-ir-hybrid:cpu
+    container_name: recsys-ir-demo
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - DEVICE=${DEVICE:-cpu}
+      - FALLBACK_TO_CPU=${FALLBACK_TO_CPU:-true}
+      - HF_ENDPOINT=${HF_ENDPOINT:-https://hf-mirror.com}
+      - DENSE_BACKEND=${DENSE_BACKEND:-hashing}
+      - ENABLE_RERANK=${ENABLE_RERANK:-false}
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+      - ./reports:/app/reports
+      - hf_model_cache:/cache
+
+  # 按需一次性运行离线评测：docker compose --profile eval run --rm eval
+  eval:
+    image: recsys-ir-hybrid:cpu
+    profiles: ["eval"]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - DEVICE=${DEVICE:-cpu}
+      - FALLBACK_TO_CPU=${FALLBACK_TO_CPU:-true}
+      - HF_ENDPOINT=${HF_ENDPOINT:-https://hf-mirror.com}
+      - DENSE_BACKEND=${DENSE_BACKEND:-hashing}
+      - ENABLE_RERANK=${ENABLE_RERANK:-false}
+    volumes:
+      - ./data:/app/data
+      - ./reports:/app/reports
+      - hf_model_cache:/cache
+    command: ["python", "scripts/run_eval.py", "--config", "configs/base.yaml"]
+
+volumes:
+  hf_model_cache:

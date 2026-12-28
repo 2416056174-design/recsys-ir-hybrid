@@ -1,0 +1,43 @@
+seed: 42
+
+data:
+  corpus_path: "data/sample/corpus.jsonl"
+  queries_path: "data/sample/queries.jsonl"
+  qrels_path: "data/sample/qrels.jsonl"
+  splits_dir: "data/splits"
+  train_ratio: 0.6
+  val_ratio: 0.2
+  test_ratio: 0.2
+  group_key: "group_id"
+
+retrieval:
+  top_k: 20
+  bm25:
+    k1: 1.5
+    b: 0.75
+  dense:
+    # hashing: 零外部权重依赖，CI 与快速联调默认开启
+    # sentence_transformer: 使用真实中文语义模型（如 BAAI/bge-small-zh-v1.5）
+    backend: "hashing"
+    model_name: "BAAI/bge-small-zh-v1.5"
+    dim: 256
+    device: "auto"
+  rrf:
+    k: 60
+    weights:
+      bm25: 1.0
+      dense: 1.0
+
+rerank:
+  enabled: false
+  model_name: "BAAI/bge-reranker-base"
+  top_n_candidates: 20
+  top_k: 10
+  batch_size: 16
+  device: "auto"
+  fallback_to_cpu: true
+
+eval:
+  ks: [3, 5, 10]
+  badcase_top_k: 5
+  output_dir: "reports"

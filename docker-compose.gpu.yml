@@ -1,0 +1,32 @@
+# GPU 扩展覆写文件：仅在宿主机已配置 NVIDIA 驱动 + WSL2/NVIDIA Container Toolkit 时叠加使用
+# 启动命令：docker compose -f docker-compose.yml -f docker-compose.gpu.yml up
+services:
+  demo:
+    environment:
+      - DEVICE=cuda
+      - FALLBACK_TO_CPU=true
+      - DENSE_BACKEND=${DENSE_BACKEND:-sentence_transformer}
+      - ENABLE_RERANK=${ENABLE_RERANK:-true}
+      - RERANK_BATCH_SIZE=${RERANK_BATCH_SIZE:-16}
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  eval:
+    environment:
+      - DEVICE=cuda
+      - FALLBACK_TO_CPU=true
+      - DENSE_BACKEND=${DENSE_BACKEND:-sentence_transformer}
+      - ENABLE_RERANK=${ENABLE_RERANK:-true}
+      - RERANK_BATCH_SIZE=${RERANK_BATCH_SIZE:-32}
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

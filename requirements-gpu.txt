@@ -1,0 +1,5 @@
+# GPU / 深度模型扩展依赖（建议按本地 CUDA 版本先安装对应 torch）
+# 示例：pip install torch --index-url https://download.pytorch.org/whl/cu121
+-r requirements.txt
+sentence-transformers>=3.0.0
+faiss-cpu>=1.8.0

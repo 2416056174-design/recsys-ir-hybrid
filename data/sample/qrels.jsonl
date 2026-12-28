@@ -1,0 +1,13 @@
+{"query_id": "q01", "doc_id": "d01", "relevance": 2}
+{"query_id": "q02", "doc_id": "d11", "relevance": 2}
+{"query_id": "q02", "doc_id": "d01", "relevance": 1}
+{"query_id": "q03", "doc_id": "d03", "relevance": 2}
+{"query_id": "q03", "doc_id": "d02", "relevance": 1}
+{"query_id": "q04", "doc_id": "d04", "relevance": 2}
+{"query_id": "q05", "doc_id": "d05", "relevance": 2}
+{"query_id": "q06", "doc_id": "d06", "relevance": 2}
+{"query_id": "q07", "doc_id": "d07", "relevance": 2}
+{"query_id": "q08", "doc_id": "d09", "relevance": 2}
+{"query_id": "q08", "doc_id": "d08", "relevance": 1}
+{"query_id": "q09", "doc_id": "d08", "relevance": 2}
+{"query_id": "q10", "doc_id": "d12", "relevance": 2}

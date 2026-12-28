@@ -1,0 +1,10 @@
+{"query_id": "q01", "group_id": "g1", "timestamp": 1700000100, "text": "BM25 参数 k1 和 b 怎么调"}
+{"query_id": "q02", "group_id": "g1", "timestamp": 1700000200, "text": "中文分词为什么会影响稀疏召回"}
+{"query_id": "q03", "group_id": "g2", "timestamp": 1700000300, "text": "怎么融合 BM25 和向量检索分数"}
+{"query_id": "q04", "group_id": "g3", "timestamp": 1700000400, "text": "Cross-Encoder 重排显存不够怎么办"}
+{"query_id": "q05", "group_id": "g4", "timestamp": 1700000500, "text": "Recall MRR nDCG 指标有什么区别"}
+{"query_id": "q06", "group_id": "g5", "timestamp": 1700000600, "text": "如何防止训练集和测试集数据泄漏"}
+{"query_id": "q07", "group_id": "g6", "timestamp": 1700000700, "text": "检索系统 Bad Case 怎么归因分析"}
+{"query_id": "q08", "group_id": "g7", "timestamp": 1700000800, "text": "Windows Docker 挂载 HuggingFace 缓存很慢"}
+{"query_id": "q09", "group_id": "g8", "timestamp": 1700000900, "text": "Dockerfile 如何利用缓存减少构建时间"}
+{"query_id": "q10", "group_id": "g9", "timestamp": 1700001000, "text": "怎么统计检索服务的 P95 长尾延迟"}

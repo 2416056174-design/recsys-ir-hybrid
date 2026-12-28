@@ -1,0 +1,16 @@
+[project]
+name = "recsys-ir-hybrid"
+version = "0.1.0"
+description = "Hybrid Retrieval + Optional Cross-Encoder Rerank + Evaluation + Bad Case Analysis + Streamlit Demo"
+requires-python = ">=3.10"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

@@ -1,0 +1,11 @@
+# CPU 基础版依赖（镜像体积友好）
+numpy>=1.26.0
+pyyaml>=6.0.1
+jieba>=0.42.1
+streamlit>=1.36.0
+pytest>=8.2.0
+ruff>=0.5.0
+
+# 如需开启真实向量模型与 Cross-Encoder 重排，可取消下面注释或安装 requirements-gpu.txt
+# sentence-transformers>=3.0.0
+# faiss-cpu>=1.8.0
